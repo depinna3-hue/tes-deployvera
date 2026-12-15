@@ -1,0 +1,8 @@
+# Jangan pernah masukkan secret ke image tes.
+cookies.txt
+*.env
+.env
+cache/
+.deno-cache/
+INSTRUKSI-DEPLOY.txt
+env.contoh
