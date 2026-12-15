@@ -24,5 +24,5 @@ export HOME=/app
 export XDG_RUNTIME_DIR=/tmp
 pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
 echo "[tes-cloady] mulai: nickname=$EMONBOT_NICKNAME channel=$EMONBOT_CHANNEL host=$EMONBOT_HOST:$EMONBOT_TCP_PORT"
-python3 -m http.server ${PORT:-3000} --bind 0.0.0.0 &
+python3 -m http.server 3000 --bind 0.0.0.0 &
 exec ./emon-bot
