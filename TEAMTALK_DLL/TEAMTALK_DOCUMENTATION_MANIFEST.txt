@@ -1,0 +1,5 @@
+C-API/changelog.html
+C-API/classes.html
+C-API/clientsetup.html
+C-API/annotated.html
+C-API/index.html
