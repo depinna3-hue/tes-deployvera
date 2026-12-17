@@ -48,8 +48,8 @@ COPY TEAMTALK_DLL ./teamtalk5
 # Gender wanita + version.txt diisi 0.4.1 supaya robot tes TIDAK
 # mengumumkan update di channel.
 COPY gender.txt version.txt ./
-COPY entrypoint.sh ./entrypoint.sh
-RUN chmod +x emon-bot entrypoint.sh && mkdir -p cache
+COPY entrypoint.sh health.py ./
+RUN chmod +x emon-bot entrypoint.sh health.py && mkdir -p cache /tmp/health-empty
 
 # Helper Deno (utama, sama seperti robot live).
 ENV EMONBOT_YT_HELPER=/app/yt-helper-deno/yt-daemon.mjs

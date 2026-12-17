@@ -3,6 +3,7 @@
 # Cookies YouTube TIDAK ada di image: kalau env COOKIES_TXT diisi
 # (isi file cookies.txt), tulis ke /app/cookies.txt saat runtime saja.
 set -e
+umask 077
 cd /app
 mkdir -p cache
 if [ -n "$COOKIES_TXT" ]; then
@@ -11,6 +12,9 @@ if [ -n "$COOKIES_TXT" ]; then
   echo "[tes-cloady] cookies.txt ditulis dari env COOKIES_TXT"
 else
   echo "[tes-cloady] COOKIES_TXT kosong — helper YouTube mungkin gagal auth"
+fi
+if [ -f cookies.txt ]; then
+  chmod 600 cookies.txt
 fi
 # Cloady kemungkinan tidak punya /dev/snd: pakai ALSA null virtual
 # (pola yang sama seperti start-fiona.sh di Zerops).
@@ -24,5 +28,8 @@ export HOME=/app
 export XDG_RUNTIME_DIR=/tmp
 pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
 echo "[tes-cloady] mulai: nickname=$EMONBOT_NICKNAME channel=$EMONBOT_CHANNEL host=$EMONBOT_HOST:$EMONBOT_TCP_PORT"
-python3 -m http.server 3000 --bind 0.0.0.0 &
+# Health server dijalankan dari folder kosong dan hanya menjawab "ok";
+# jangan pernah melayani folder /app karena ada cookies.txt di sana.
+mkdir -p /tmp/health-empty
+(cd /tmp/health-empty && exec python3 /app/health.py) &
 exec ./emon-bot

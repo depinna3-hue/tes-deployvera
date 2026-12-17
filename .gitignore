@@ -1,0 +1,6 @@
+cookies.txt
+.env
+.env.*
+*.env
+cache/
+.deno-cache/
