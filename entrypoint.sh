@@ -31,6 +31,7 @@ export HOME=/app
 export XDG_RUNTIME_DIR=/tmp
 pulseaudio --start --exit-idle-time=-1 2>/dev/null || true
 echo "[tes-cloady] mulai: nickname=$EMONBOT_NICKNAME channel=$EMONBOT_CHANNEL host=$EMONBOT_HOST:$EMONBOT_TCP_PORT"
+echo "[tes-cloady] streaming=$EMONBOT_STREAMING ffmpeg=$(ffmpeg -version 2>/dev/null | head -1)"
 # Health server dijalankan dari folder kosong dan hanya menjawab "ok";
 # jangan pernah melayani folder /app karena ada cookies.txt di sana.
 mkdir -p /tmp/health-empty

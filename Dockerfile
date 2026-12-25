@@ -65,6 +65,11 @@ ENV EMONBOT_NICKNAME="Tes DeployVera"
 ENV EMONBOT_CLIENT="Tes DeployVera"
 ENV EMONBOT_CHANNEL="/gudang bot/"
 ENV EMONBOT_PREFETCH=0
+# Unduh dulu baru decode (bukan streaming langsung ffmpeg baca URL
+# googlevideo): di MS HOST streaming langsung menghasilkan PCM bisu
+# (Kirana 25 Des 2026: 3872 blok, peak 1), sedangkan jalur unduh
+# terbukti bunyi di VPS relawan (peak 8028, file cache max 0 dB).
+ENV EMONBOT_STREAMING=0
 
 # EMONBOT_USERNAME / EMONBOT_PASSWORD / EMONBOT_CHAN_PASS / COOKIES_TXT
 # sengaja TIDAK diisi di sini — isi lewat environment variable Cloady.
