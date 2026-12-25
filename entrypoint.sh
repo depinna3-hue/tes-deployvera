@@ -1,13 +1,16 @@
 #!/bin/sh
 # Entrypoint robot tes Cloady.
 # Cookies YouTube TIDAK ada di image: kalau env COOKIES_TXT diisi
-# (isi file cookies.txt), tulis ke /app/cookies.txt saat runtime saja.
+# (isi file cookies.txt satu baris, newline/tab ditulis literal \n dan \t
+# supaya panel env tidak memecahnya jadi banyak variabel), tulis ke
+# /app/cookies.txt saat runtime saja. printf %b mengembalikan \n/\t
+# literal itu jadi baris dan tab asli format Netscape.
 set -e
 umask 077
 cd /app
 mkdir -p cache
 if [ -n "$COOKIES_TXT" ]; then
-  printf '%s' "$COOKIES_TXT" > cookies.txt
+  printf '%b' "$COOKIES_TXT" > cookies.txt
   chmod 600 cookies.txt
   echo "[tes-cloady] cookies.txt ditulis dari env COOKIES_TXT"
 else
